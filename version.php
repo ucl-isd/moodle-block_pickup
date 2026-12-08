@@ -31,4 +31,5 @@ $plugin->maturity  = MATURITY_STABLE;
 $plugin->component = 'block_pickup';    // Full name of the plugin (used for diagnostics).
 $plugin->dependencies = [
     'block_recentlyaccesseditems' => ANY_VERSION,
+    'theme_ucl' => ANY_VERSION,
 ];

@@ -126,4 +126,8 @@
   </div>
   {{! /container. }}
 </div>
-
+{{#js}}
+    require(['block_pickup/courseprogress'], function(component) {
+        component.init('.pickup-container .dashboard-card-meta');
+    });
+{{/js}}

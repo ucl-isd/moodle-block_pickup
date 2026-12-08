@@ -150,14 +150,11 @@ class block_pickup extends block_base {
             $course->viewurl = new moodle_url('/course/view.php', ['id' => $cr->id]);
             $course->visible = $cr->visible;
             $course->coursecategory = $cr->catname;
+            $course->courseid = $cr->id;
 
             /* Progress. */
-            if ($cr->enablecompletion) {
+            if ($cr->enablecompletion && is_enrolled(\core\context\course::instance($cr->id))) {
                 $course->progressenabled = true;
-                $course->progress = 0; // Default.
-                if ($percentage = progress::get_course_progress_percentage($cr, $USER->id)) {
-                    $course->progress = floor($percentage);
-                }
             }
 
             /* Course image. */
