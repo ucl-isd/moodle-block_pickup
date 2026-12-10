@@ -119,7 +119,7 @@ class block_pickup extends block_base {
      * @return array courses.
      */
     public function fetch_recent_courses(): array {
-        global $USER, $DB;
+        global $USER, $DB, $OUTPUT;
 
         // Get recent courses.
          $sql = "SELECT c.id, c.fullname, c.visible, c.enablecompletion, cc.name as catname
@@ -158,7 +158,11 @@ class block_pickup extends block_base {
             }
 
             /* Course image. */
-            $course->courseimage = course_summary_exporter::get_course_image($cr);
+            $courseimage = course_summary_exporter::get_course_image($cr);
+            if (!$courseimage) {
+                $courseimage = $OUTPUT->get_generated_image_for_id($cr->id);
+            }
+            $course->courseimage = $courseimage;
             $template->courses[] = $course;
         }
 
