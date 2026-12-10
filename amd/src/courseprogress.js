@@ -37,15 +37,15 @@ export default {
         if (courseids.length > 0) {
             Ajax.call([{
                 methodname: 'block_pickup_get_courses_progress',
-                args: { courseids: courseids },
+                args: {courseids: courseids},
                 done: function(progressData) {
                     progressData.forEach(progress => {
-                        const { courseid, total, completed } = progress;
+                        const {courseid, total, completed} = progress;
                         const element = document.querySelector(`.pickup-card[data-courseid="${courseid}"]`);
                         if (element) {
                             const percentage = Math.round((completed / total) * 100) || 0;
                             // Get the progress mustache template and render it with the current progress data.
-                            Templates.render('block_pickup/progress', { progress: percentage })
+                            return Templates.render('block_pickup/progress', {progress: percentage})
                                 .then(html => {
                                     element.querySelector('.pickup-card-progress-container').innerHTML = html;
                                 });

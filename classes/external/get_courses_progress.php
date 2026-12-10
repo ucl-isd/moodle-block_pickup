@@ -39,7 +39,9 @@ class get_courses_progress extends external_api {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'courseids' => new external_multiple_structure(
-                new external_value(PARAM_INT, 'the course id'), VALUE_REQUIRED),
+                new external_value(PARAM_INT, 'the course id'),
+                VALUE_REQUIRED
+            ),
         ]);
     }
 
