@@ -26,7 +26,6 @@ use core_course\external\course_summary_exporter;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_pickup extends block_base {
-
     /**
      * Initialises the block.
      *
@@ -119,7 +118,7 @@ class block_pickup extends block_base {
      * @return array courses.
      */
     public function fetch_recent_courses(): array {
-        global $USER, $DB;
+        global $USER, $DB, $OUTPUT;
 
         // Get recent courses.
          $sql = "SELECT c.id, c.fullname, c.visible, c.enablecompletion, cc.name as catname
@@ -150,18 +149,19 @@ class block_pickup extends block_base {
             $course->viewurl = new moodle_url('/course/view.php', ['id' => $cr->id]);
             $course->visible = $cr->visible;
             $course->coursecategory = $cr->catname;
+            $course->courseid = $cr->id;
 
             /* Progress. */
-            if ($cr->enablecompletion) {
+            if ($cr->enablecompletion && is_enrolled(\core\context\course::instance($cr->id))) {
                 $course->progressenabled = true;
-                $course->progress = 0; // Default.
-                if ($percentage = progress::get_course_progress_percentage($cr, $USER->id)) {
-                    $course->progress = floor($percentage);
-                }
             }
 
             /* Course image. */
-            $course->courseimage = course_summary_exporter::get_course_image($cr);
+            $courseimage = course_summary_exporter::get_course_image($cr);
+            if (!$courseimage) {
+                $courseimage = $OUTPUT->get_generated_image_for_id($cr->id);
+            }
+            $course->courseimage = $courseimage;
             $template->courses[] = $course;
         }
 
