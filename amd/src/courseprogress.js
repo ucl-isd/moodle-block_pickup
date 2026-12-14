@@ -48,8 +48,12 @@ export default {
                             return Templates.render('block_pickup/progress', {progress: percentage})
                                 .then(html => {
                                     element.querySelector('.pickup-card-progress-container').innerHTML = html;
+                                    // A promise needs to be returned here to ensure proper chaining.
+                                    return;
                                 });
                         }
+                        // Return something for the forEach as we're updating directly.
+                        return null;
                     });
                 },
                 fail: function(error) {
