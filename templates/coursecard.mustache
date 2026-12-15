@@ -32,16 +32,6 @@
         {{! Image. }}
         <div class="pickup-card-imageholder bg-light position-relative" style="height: 140px; overflow: hidden;">
             <div class="pickup-card-image bg-cover h-100 transition" style='background-image: url("{{{courseimage}}}");'>
-
-            {{! Visibility badge for hidden courses. }}
-            {{^visible}}
-                <div class="position-absolute p-1" style="top:.5rem; right: .5rem; z-index: 666;">
-                    <span class="badge text-bg-warning rounded-pill border border-dark" >
-                        <i class="fa fa-eye-slash" aria-hidden="true" title="{{#str}} hiddenfromstudents {{/str}}"></i>
-                        <span class="d-none d-md-inline">{{#str}} hiddenfromstudents {{/str}}</span>
-                    </span>
-                </div>
-            {{/visible}}
             </div>
         </div>
 
@@ -49,6 +39,14 @@
         <div class="pickup-card-details px-3 pt-3">
             <a href="{{viewurl}}" class="stretched-link fw-bold line-clamp-3">{{fullname}}</a>
             <div class="line-clamp-1 text-muted"><small>{{coursecategory}}</small></div>
+             {{! Visibility badge for hidden courses. }}
+            {{^visible}}
+                <div class="pickup-card-hidden-badge p-1">
+                    <span class="badge text-bg-warning rounded-pill" >
+                       {{#str}} hiddenfromstudents {{/str}}
+                    </span>
+                </div>
+            {{/visible}}
         </div>
 
         {{! Progress. }}
