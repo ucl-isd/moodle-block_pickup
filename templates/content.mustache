@@ -71,7 +71,7 @@
 
         <a class="nav-link transition active"
             id="block-pickup-courses-tab"
-          data-bs-toggle="pill"
+            data-bs-toggle="pill"
             href="#block-pickup-courses"
             role="tab"
             aria-controls="block-pickup-courses"
@@ -81,7 +81,7 @@
 
         <a class="nav-link transition"
             id="block-pickup-activites-tab"
-          data-bs-toggle="pill"
+            data-bs-toggle="pill"
             href="#block-pickup-activites"
             role="tab"
             aria-controls="block-pickup-activites"
@@ -106,10 +106,10 @@
           </div>
         {{/courses}}
 
-          <!-- All courses link. -->
+          {{! All courses link. }}
           <div class="col-12 text-end mt-2 me-3">
-            <a href="{{{ config.wwwroot }}}/my/courses.php" class="all-courses h6 link-primary">
-            <i class="fa-solid fa-circle-arrow-right me-2" aria-hidden="true"></i>{{#str}} viewmycourses, block_pickup {{/str}}</a>
+            <a href="{{{ config.wwwroot }}}/my/courses.php" class="all-courses d-inline-flex align-items-center">
+            {{#str}} viewmycourses, block_pickup {{/str}}<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i></a>
           </div>
         </div>
 
