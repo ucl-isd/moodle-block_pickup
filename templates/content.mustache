@@ -13,58 +13,65 @@
 }}
 
 {{!
-    @template blocks_pickup/content
+    @template block_pickup/content
     Example context (json):
     {
         "courses": [
-         {
-            "courseimage": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
-            "viewurl": "https://moodle.com/",
-            "fullname": "The fullname of the course",
-            "coursecategory": "The category",
-            "progress": "50"
-         },
-         {
-            "courseimage": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
-            "viewurl": "https://moodle.com/",
-            "fullname": "The fullname of the course",
-            "coursecategory": "The category",
-            "progress": "50"
-         }
+            {
+                "courseimage": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
+                "viewurl": "https://moodle.com/",
+                "fullname": "The fullname of a visible course",
+                "coursecategory": "The category",
+                "visible": true,
+                "progressenabled": true,
+                "progress": 50
+            },
+            {
+                "courseimage": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
+                "viewurl": "https://moodle.com/",
+                "fullname": "The fullname of a hidden course",
+                "coursecategory": "The category",
+                "visible": false,
+                "progressenabled": true,
+                "progress": 0
+            }
         ],
         "mods": [
-         {
-            "purpose": "content",
-            "icon": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
-            "url": "https://moodle.com/",
-            "type": "file",
-            "name": "The fullname of the activity",
-            "coursename": "The name of the course"
-         },
-         {
-            "purpose": "content",
-            "icon": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
-            "url": "https://moodle.com/",
-            "type": "file",
-            "name": "The fullname of the activity",
-            "coursename": "The name of the course"
-          }
+            {
+                "purpose": "content",
+                "filter": "1",
+                "icon": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
+                "url": "https://moodle.com/",
+                "type": "resource",
+                "name": "The fullname of an activity with a filtered icon",
+                "coursename": "The name of the course"
+            },
+            {
+                "purpose": "content",
+                "filter": null,
+                "icon": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
+                "url": "https://moodle.com/",
+                "type": "page",
+                "name": "The fullname of an activity with an unfiltered icon",
+                "coursename": "The name of the course"
+            }
         ]
-
     }
 }}
 <div id="block-pickup-content">
   <div class="container p-0 px-md-3">
 
     {{! Header and link. }}
-    <div class="d-flex pb-3">
-      <h1 style="line-height: 1;">{{#str}} pluginname, block_pickup {{/str}}</h1>
+    <div class="d-block d-md-flex align-items-center py-3">
+      <div>
+        <h1 class="h2" style="line-height: 1;">{{#str}} pluginname, block_pickup {{/str}}</h1>
+      </div>
 
-      <div class="ml-auto nav" id="block-pickup-tab" role="tablist">
+      <div class="ms-auto nav" id="block-pickup-tab" role="tablist">
 
         <a class="nav-link transition active"
             id="block-pickup-courses-tab"
-            data-toggle="pill"
+            data-bs-toggle="pill"
             href="#block-pickup-courses"
             role="tab"
             aria-controls="block-pickup-courses"
@@ -74,7 +81,7 @@
 
         <a class="nav-link transition"
             id="block-pickup-activites-tab"
-            data-toggle="pill"
+            data-bs-toggle="pill"
             href="#block-pickup-activites"
             role="tab"
             aria-controls="block-pickup-activites"
@@ -87,23 +94,21 @@
     </div>
 
     {{! Tab content. }}
-    <div class="tab-content py-3" id="block-pickup-tabContent">
+    <div class="tab-content pickup-layout py-3" id="block-pickup-tabContent">
 
       {{! Courses pane. }}
       <div class="tab-pane fade show active" id="block-pickup-courses" role="tabpanel" aria-labelledby="block-pickup-courses-tab">
 
-        <div class="row">
+        <div class="pickup-grid d-grid gap-3">
         {{#courses}}
-          <div class="pickup-container col-md-6 col-lg-3 pb-3">
-            {{> block_pickup/coursecard }}
-          </div>
+          {{> block_pickup/coursecard }}
         {{/courses}}
+        </div>
 
-          <!-- All courses link. -->
-          <div class="col-12 text-right mt-2">
-            <a href="{{{ config.wwwroot }}}/my/courses.php" class="all-courses h5">
-            <i class="fa-solid fa-circle-arrow-right mr-2" aria-hidden="true"></i>{{#str}} viewmycourses, block_pickup {{/str}}</a>
-          </div>
+        {{! All courses link. }}
+        <div class="text-end mt-3 me-3">
+          <a href="{{{ config.wwwroot }}}/my/courses.php" class="all-courses d-inline-flex align-items-center">
+          {{#str}} viewmycourses, block_pickup {{/str}}<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i></a>
         </div>
 
       </div>
@@ -111,11 +116,9 @@
       {{! Activities pane. }}
       <div class="tab-pane fade" id="block-pickup-activites" role="tabpanel" aria-labelledby="block-pickup-activites-tab">
 
-        <div class="row">
+        <div class="pickup-grid d-grid gap-3">
           {{#mods}}
-          <div class="pickup-container col-md-6 col-lg-3 pb-3">
-            {{> block_pickup/activity }}
-          </div>
+          {{> block_pickup/activity }}
           {{/mods}}
         </div>
 
@@ -126,4 +129,3 @@
   </div>
   {{! /container. }}
 </div>
-

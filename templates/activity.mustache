@@ -13,18 +13,16 @@
 }}
 
 {{!
-    @template blocks_pickup/activity
+    @template block_pickup/activity
     Example context (json):
     {
-
         "purpose": "content",
         "filter": "1",
         "icon": "https://moodle.org/blocks/stats_registry/pix/courses.svg",
         "url": "https://moodle.com/",
-        "type": "file",
+        "type": "resource",
         "name": "The fullname of the activity",
         "coursename": "The name of the course"
-
     }
 }}
 
@@ -35,7 +33,7 @@
     </div>
 
     <div class="activityname">
-        <a href="{{url}}" class="stretched-link font-weight-bold line-clamp-3">{{name}}</a>
+        <a href="{{url}}" class="stretched-link fw-bold line-clamp-3">{{name}}</a>
     </div>
     <div class="small line-clamp-2">{{coursename}}</div>
 
