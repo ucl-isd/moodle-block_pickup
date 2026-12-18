@@ -1,0 +1,83 @@
+.block_pickup {
+    .pickup-layout {
+        /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+        container-name: pickup;
+        /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+        container-type: inline-size;
+    }
+
+    .pickup-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pickup-card-imageholder {
+        height: 140px;
+    }
+
+    .pickup-card-details {
+        min-width: 0;
+        padding: 1rem 1rem 0;
+    }
+
+    /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+    @container pickup (max-width: 800px) {
+        .pickup-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+    @container pickup (max-width: 400px) {
+        .pickup-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .pickup-card-content {
+            gap: .5rem;
+        }
+
+        .pickup-card-main {
+            display: flex;
+            padding: 1rem 1rem 0;
+        }
+
+        .pickup-card-imageholder {
+            width: 50px;
+            height: 50px;
+            margin-right: 1rem;
+            border-radius: 1rem;
+        }
+
+        .pickup-card-details {
+            padding: 0;
+        }
+    }
+
+    .bg-cover {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .line-clamp-1,
+    .line-clamp-2,
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .line-clamp-1 {
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+    }
+
+    .line-clamp-2 {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .line-clamp-3 {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+}

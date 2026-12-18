@@ -28,25 +28,27 @@
 
 {{! Coursecard. }}
 <div class="pickup-card h-100 bg-white position-relative pb-3">
-    <div class="d-flex flex-column h-100">
-        {{! Image. }}
-        <div class="pickup-card-imageholder bg-light position-relative" style="height: 140px; overflow: hidden;">
-            <div class="pickup-card-image bg-cover h-100 transition" style='background-image: url("{{{courseimage}}}");'>
-            </div>
-        </div>
-
-        {{! Name & Catagory. }}
-        <div class="pickup-card-details px-3 pt-3">
-            <a href="{{viewurl}}" class="stretched-link fw-bold line-clamp-2">{{fullname}}</a>
-            <div class="line-clamp-1 text-muted"><small>{{coursecategory}}</small></div>
-             {{! Visibility badge for hidden courses. }}
-            {{^visible}}
-                <div class="pickup-card-hidden-badge p-1">
-                    <span class="badge text-bg-warning rounded-pill" >
-                       {{#str}} hiddenfromstudents {{/str}}
-                    </span>
+    <div class="pickup-card-content d-flex flex-column h-100">
+        <div class="pickup-card-main align-items-start">
+            {{! Image. }}
+            <div class="pickup-card-imageholder bg-light position-relative overflow-hidden flex-shrink-0">
+                <div class="pickup-card-image bg-cover h-100 transition" style='background-image: url("{{{courseimage}}}");'>
                 </div>
-            {{/visible}}
+            </div>
+
+            {{! Name & Catagory. }}
+            <div class="pickup-card-details">
+                <a href="{{viewurl}}" class="stretched-link fw-bold line-clamp-2">{{fullname}}</a>
+                <div class="line-clamp-1 text-muted"><small>{{coursecategory}}</small></div>
+                 {{! Visibility badge for hidden courses. }}
+                {{^visible}}
+                    <div class="pickup-card-hidden-badge p-1">
+                        <span class="badge text-bg-warning rounded-pill" >
+                           {{#str}} hiddenfromstudents {{/str}}
+                        </span>
+                    </div>
+                {{/visible}}
+            </div>
         </div>
 
         {{! Progress. }}
